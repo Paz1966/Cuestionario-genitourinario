@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repaso Genitourinario - CIFP Cerdeño</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .perspective {
+            perspective: 1000px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .card-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-front {
+            background-color: white;
+            color: #1e293b;
+            border: 2px solid #e2e8f0;
+        }
+
+        /* Cambiado de bg-slate-800 a un azul corporativo amable */
+        .card-back {
+            background-color: #2563eb;
+            color: #ffffff;
+            transform: rotateY(180deg);
+        }
+
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Encabezado -->
+    <header class="bg-white border-b border-slate-200 py-6 px-4 text-center shadow-sm">
+        <div class="mb-2">
+            <span class="bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                CIFP Cerdeño
+            </span>
+        </div>
+        <h1 class="text-2xl font-bold text-slate-800">Anatomía y Fisiología Genitourinaria</h1>
+        <p class="text-slate-500 text-sm mt-1">Pulsa en la tarjeta para ver la respuesta</p>
+    </header>
+
+    <main class="flex-grow flex flex-col items-center justify-center p-4">
+        
+        <!-- Contador de progreso -->
+        <div class="w-full max-w-md mb-6">
+            <div class="flex justify-between items-end mb-2">
+                <span id="counter" class="text-sm font-semibold text-slate-600 text-lg">Tarjeta 1 de 35</span>
+                <span id="percentage" class="text-xs text-slate-400">0%</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2">
+                <div id="progress" class="bg-blue-600 h-2 rounded-full progress-bar" style="width: 3%"></div>
+            </div>
+        </div>
+
+        <!-- Tarjeta Principal -->
+        <div class="perspective w-full max-w-lg aspect-[4/3] md:aspect-[3/2]">
+            <div id="card" class="card-inner" onclick="flipCard()">
+                <div class="card-face card-front">
+                    <p id="question-text" class="text-xl md:text-2xl font-semibold leading-relaxed"></p>
+                </div>
+                <div class="card-face card-back">
+                    <p id="answer-text" class="text-lg md:text-xl font-medium leading-relaxed"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controles -->
+        <div class="flex items-center gap-4 mt-10">
+            <button onclick="prevCard()" class="p-4 bg-white border border-slate-200 rounded-full hover:bg-slate-50 transition-colors shadow-sm active:scale-95">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            
+            <button onclick="shuffleCards()" class="px-6 py-2 bg-slate-100 text-slate-600 rounded-lg font-medium hover:bg-slate-200 transition-colors text-sm">
+                Mezclar
+            </button>
+
+            <button onclick="nextCard()" class="p-4 bg-white border border-slate-200 rounded-full hover:bg-slate-50 transition-colors shadow-sm active:scale-95">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+        </div>
+    </main>
+
+    <footer class="p-4 text-center text-slate-400 text-xs uppercase tracking-widest">
+        Recurso Educativo • 2024
+    </footer>
+
+    <script>
+        const flashcards = [
+            { q: "¿Qué sistema es el responsable de eliminar sustancias de desecho celular mediante la formación de orina?", a: "El aparato urinario" },
+            { q: "¿Qué órganos componen el aparato urinario?", a: "Riñones, uréteres, vejiga urinaria y uretra" },
+            { q: "¿Cuál es la ubicación anatómica de los riñones en relación con el peritoneo?", a: "Detrás del peritoneo (retroperitoneales)" },
+            { q: "¿Por qué el riñón derecho se encuentra situado un poco más bajo que el izquierdo?", a: "Debido a que se encuentra situado debajo del hígado" },
+            { q: "¿A través de qué vasos sanguíneos recibe el riñón sangre directamente de la aorta abdominal?", a: "Arterias renales" },
+            { q: "¿Cómo se llama la zona más externa del riñón?", a: "Corteza renal" },
+            { q: "¿Cómo se llama la zona central del riñón compuesta por conjuntos de túbulos microscópicos?", a: "Médula renal" },
+            { q: "¿Qué estructura con forma de embudo recoge la orina de los cálices y se continúa con el uréter?", a: "Pelvis renal" },
+            { q: "¿Cuál es la unidad funcional microscópica del riñón?", a: "La nefrona" },
+            { q: "¿Qué dos componentes principales forman la nefrona?", a: "El corpúsculo renal y el sistema tubular" },
+            { q: "¿Qué nombre recibe la densa red de capilares dentro del corpúsculo renal?", a: "Glomérulo de Malpighi" },
+            { q: "¿Qué cápsula rodea al glomérulo de Malpighi?", a: "Cápsula de Bowman" },
+            { q: "¿Cuáles son las tres zonas que componen el sistema tubular de la nefrona?", a: "Túbulo contorneado proximal, asa de Henle y túbulo contorneado distal" },
+            { q: "¿Dónde desembocan finalmente los túbulos distales de las nefronas?", a: "Túbulos colectores" },
+            { q: "¿Cuál es la función principal de los uréteres?", a: "Conducir la orina desde los riñones a la vejiga" },
+            { q: "¿Cuál es la función de la vejiga urinaria?", a: "Almacenar la orina temporalmente" },
+            { q: "¿Qué músculo forma la pared de la vejiga y permite su contracción para la micción?", a: "El músculo detrusor" },
+            { q: "¿Cómo se llaman los conductos que llevan los óvulos desde los ovarios al útero?", a: "Trompas de Falopio o trompas uterinas" },
+            { q: "¿Qué estructura comunica el útero con el exterior?", a: "La vagina" },
+            { q: "¿Cuáles son las dos funciones fundamentales de los ovarios?", a: "Formación de óvulos y secreción de hormonas (estrógenos y progesterona)" },
+            { q: "¿En qué estructura del aparato genital femenino ocurre generalmente la fecundación?", a: "Trompas de Falopio" },
+            { q: "¿Cómo se denominan las dos regiones principales del útero?", a: "Cuerpo uterino y cuello o cérvix" },
+            { q: "¿Cómo se llama la capa muscular media y gruesa del útero?", a: "Miometrio" },
+            { q: "¿Qué capa interna del útero se desprende parcialmente en cada ciclo menstrual?", a: "Endometrio" },
+            { q: "¿Qué estructura de la vulva está constituida por tejido eréctil?", a: "El clítoris" },
+            { q: "¿Qué conducto transporta los espermatozoides desde el epidídimo al conducto eyaculador?", a: "Conducto deferente" },
+            { q: "¿Qué glándulas accesorias masculinas se sitúan en la parte posterior de la vejiga?", a: "Vesículas seminales" },
+            { q: "¿Qué estructuras forman el tejido eréctil en el pene?", a: "Cuerpos cavernosos y cuerpo esponjoso" },
+            { q: "¿Cómo se llama el pliegue de piel retráctil que recubre el glande?", a: "Prepucio" },
+            { q: "¿Qué hormona femenina es responsable del desarrollo de los caracteres sexuales secundarios?", a: "Estrógenos" },
+            { q: "¿Qué hormona prepara el útero para la gestación?", a: "Progesterona" },
+            { q: "¿Qué evento marca el inicio del ciclo menstrual?", a: "El primer día de la menstruación" },
+            { q: "¿En qué momento del ciclo menstrual ocurre generalmente la ovulación?", a: "En la mitad del ciclo (aproximadamente día 14)" },
+            { q: "¿Qué sucede con el endometrio si no hay fecundación al final del ciclo?", a: "Se desprende en parte y se expulsa durante la menstruación" },
+            { q: "¿Qué hormona masculina es secretada por los testículos?", a: "Testosterona" }
+        ];
+
+        let currentIndex = 0;
+        let isFlipped = false;
+        let currentDeck = [...flashcards];
+
+        const cardInner = document.getElementById('card');
+        const questionText = document.getElementById('question-text');
+        const answerText = document.getElementById('answer-text');
+        const counter = document.getElementById('counter');
+        const progressBar = document.getElementById('progress');
+        const percentageText = document.getElementById('percentage');
+
+        function updateUI() {
+            isFlipped = false;
+            cardInner.classList.remove('is-flipped');
+            
+            setTimeout(() => {
+                questionText.textContent = currentDeck[currentIndex].q;
+                answerText.textContent = currentDeck[currentIndex].a;
+                
+                const currentPos = currentIndex + 1;
+                const total = currentDeck.length;
+                const percent = Math.round((currentPos / total) * 100);
+                
+                counter.textContent = `Tarjeta ${currentPos} de ${total}`;
+                progressBar.style.width = `${percent}%`;
+                percentageText.textContent = `${percent}%`;
+            }, 150);
+        }
+
+        function flipCard() {
+            isFlipped = !isFlipped;
+            cardInner.classList.toggle('is-flipped');
+        }
+
+        function nextCard() {
+            currentIndex = (currentIndex + 1) % currentDeck.length;
+            updateUI();
+        }
+
+        function prevCard() {
+            currentIndex = (currentIndex - 1 + currentDeck.length) % currentDeck.length;
+            updateUI();
+        }
+
+        function shuffleCards() {
+            for (let i = currentDeck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [currentDeck[i], currentDeck[j]] = [currentDeck[j], currentDeck[i]];
+            }
+            currentIndex = 0;
+            updateUI();
+        }
+
+        // Manejo de teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === ' ' || e.key === 'Enter') {
+                flipCard();
+            } else if (e.key === 'ArrowRight') {
+                nextCard();
+            } else if (e.key === 'ArrowLeft') {
+                prevCard();
+            }
+        });
+
+        // Inicializar
+        updateUI();
+    </script>
+</body>
+</html>
